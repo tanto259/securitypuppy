@@ -1,6 +1,13 @@
-- tag: "2026"
-  title: IBM Z Day 2026
-  url: https://community.ibm.com/zsystems/events/ibm-z-day-2026/
-  desc: "Free 1-day virtual enterprise computing conference: IBM Z and LinuxONE news from 250+ expert speakers across AI, Hybrid Cloud, and Quantum-Safe Security."
-  date: 18 November 2026
-  location: Virtual
+- tag: "2027"
+  title: "GS | Forge27"
+  url: https://conferences.gs-uk.org/
+  desc: "GS UK summer conference — technical sessions on IBM Z, LinuxONE, and enterprise IT."
+  date: 21–24 June 2027
+  location: Whittlebury Hall, Northamptonshire, UK
+
+- tag: "2027"
+  title: SHARE Denver
+  url: https://www.share.org/Events/SHARE-Denver
+  desc: "Five days of mainframe community: 100+ technical sessions, hands-on labs, and networking."
+  date: 8–12 August 2027
+  location: Sheraton Denver Downtown Hotel, Denver, CO, USA
