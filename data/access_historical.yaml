@@ -12,13 +12,3 @@
   title: OS/360
   url: https://www.cbttape.org/os360.htm
   desc: Historical OS/360, the foundation of IBM's mainframe OS lineage.
-
-- tag: Historical
-  title: OS/VS1
-  url: https://www.cbttape.org/osvs1.htm
-  desc: Historical OS/VS1 with virtual storage support.
-
-- tag: Historical
-  title: Linux/390
-  url: https://www.cbttape.org/linux390.htm
-  desc: Historical Linux port for the S/390 architecture.

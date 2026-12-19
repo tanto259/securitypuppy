@@ -17,13 +17,19 @@
 {{/* Section-to-page mapping: Hugo section → user-facing URL */}}
 {{ $sectionMap := dict "w" "/words/" }}
 {{- $scratch := newScratch -}}
-{{- $scratch.Set "pos" 0 -}}
-{{- $scratch.Set "hasPrev" false -}}
+{{- $scratch.Set "pos" 1 -}}
+{{- $scratch.Set "hasPrev" true -}}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": {{ .Site.Home.Permalink }}
+    }
 {{- range .Ancestors.Reverse -}}
 {{- if not .IsHome -}}
 {{- $wasPrev := $scratch.Get "hasPrev" -}}

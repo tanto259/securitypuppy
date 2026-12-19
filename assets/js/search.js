@@ -11,6 +11,7 @@
 
   var searchIndex = null;
   var indexFetched = false;
+  var previousFocus = null;
 
   function fetchIndex() {
     if (indexFetched) return Promise.resolve();
@@ -22,11 +23,14 @@
   }
 
   function openModal() {
+    previousFocus = document.activeElement;
     modal.classList.add('open');
+    modal.removeAttribute('inert');
     modal.setAttribute('aria-hidden', 'false');
+    modal.setAttribute('aria-modal', 'true');
     input.value = '';
     resultsContainer.innerHTML = '';
-    setTimeout(function() { input.focus(); }, 50);
+    input.focus();
     // Pre-fetch index on first open
     if (!indexFetched) fetchIndex();
   }
@@ -34,8 +38,16 @@
   function closeModal() {
     modal.classList.remove('open');
     modal.setAttribute('aria-hidden', 'true');
+    modal.setAttribute('aria-modal', 'false');
+    modal.setAttribute('inert', '');
     input.value = '';
     resultsContainer.innerHTML = '';
+    if (previousFocus && previousFocus !== document.body && previousFocus.isConnected) {
+      previousFocus.focus();
+    } else if (trigger) {
+      trigger.focus();
+    }
+    previousFocus = null;
   }
 
   // Keyboard shortcut: Cmd+K / Ctrl+K
@@ -68,6 +80,21 @@
     backdrop.addEventListener('click', closeModal);
   }
 
+  // Keep keyboard focus inside the dialog while open
+  modal.addEventListener('keydown', function(e) {
+    if (e.key !== 'Tab' || !modal.classList.contains('open')) return;
+    var focusables = Array.from(modal.querySelectorAll('input, a, button, [tabindex="0"]'))
+      .filter(function(el) { return el.offsetParent !== null && !el.disabled; });
+    if (!focusables.length) return;
+    var idx = focusables.indexOf(document.activeElement);
+    if (!e.shiftKey) {
+      focusables[idx < 0 || idx >= focusables.length - 1 ? 0 : idx + 1].focus();
+    } else {
+      focusables[idx <= 0 ? focusables.length - 1 : idx - 1].focus();
+    }
+    e.preventDefault();
+  });
+
   function escapeHtml(text) {
     var div = document.createElement('div');
     div.textContent = text;
@@ -76,9 +103,17 @@
 
   function highlightMatch(text, query) {
     if (!query) return escapeHtml(text);
-    var escaped = escapeHtml(text);
-    var re = new RegExp('(' + query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
-    return escaped.replace(re, '<mark>$1</mark>');
+    var re = new RegExp(query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+    var out = '';
+    var last = 0;
+    var m;
+    while ((m = re.exec(text)) !== null) {
+      out += escapeHtml(text.slice(last, m.index)) + '<mark>' + escapeHtml(m[0]) + '</mark>';
+      last = m.index + m[0].length;
+      if (m[0].length === 0) re.lastIndex++;
+    }
+    out += escapeHtml(text.slice(last));
+    return out;
   }
 
   function doSearch(query) {

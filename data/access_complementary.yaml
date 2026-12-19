@@ -10,10 +10,10 @@
 
 - tag: Trial
   title: IBM zSystems Software Trials
-  url: https://www.ibm.com/products/z-software-trials
+  url: "https://early-access.ibm.com/software/support/trial/cst/welcomepage.wss?siteId=1135&tabId=2999&w=1"
   desc: Trial access to IBM zSystems software products.
 
 - tag: Academic
   title: IBM Z Academic Cloud
-  url: https://zacademic.marist.edu/
+  url: https://www.ibm.com/products/z/education
   desc: Cloud-based mainframe access for academic institutions.

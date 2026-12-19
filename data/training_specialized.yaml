@@ -20,7 +20,7 @@
 
 - tag: Security
   title: "z/OS Network Security — Foundations"
-  url: hhttps://www.ibm.com/training/course/zos-networking-security-foundations-DL006011G
+  url: https://www.ibm.com/training/course/zos-networking-security-foundations-DL006011G
   desc: Foundation course on securing z/OS network communications.
 
 - tag: Security
@@ -67,11 +67,6 @@
   title: GDPS Fundamentals
   url: https://www.ibm.com/training/course/gdps-fundamentals-DL006073G
   desc: Learn the fundamentals of IBM's Geographically Dispersed Parallel Sysplex.
-
-- tag: Linux
-  title: Linux on IBM LinuxONE Intermediate
-  url: https://www.ibm.com/training/course/linux-on-ibm-linuxone-DL007080G
-  desc: Intermediate-level course on managing Linux workloads on LinuxONE.
 
 - tag: DFSMS
   title: "z/OS DFSMS Academy — DFSMShsm Explorer"

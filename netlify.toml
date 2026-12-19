@@ -95,7 +95,7 @@
     Cross-Origin-Opener-Policy = 'same-origin; report-to="default"'
     Cross-Origin-Resource-Policy = "same-origin"
     NEL = '{"report_to": "default", "max-age": 31536000, "include_subdomains": true}'
-    Permissions-Policy = "accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=(), interest-cohort=()"
+    Permissions-Policy = "accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()"
     Reporting-Endpoints = 'default="https://securitypuppy.report-uri.com/a/d/g"'
     Referrer-Policy = "no-referrer"
     Report-To = '{"group": "default", "max-age": 31536000, "endpoints": [{"url": "https://securitypuppy.report-uri.com/a/d/g"}], "include_subdomains": true}'
@@ -122,5 +122,15 @@
 
 [[headers]]
   for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/js/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"

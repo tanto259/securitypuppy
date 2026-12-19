@@ -1,6 +1,6 @@
 {{- $index := slice -}}
 {{- range .Site.Pages -}}
-  {{- if and .Title (ne .Title "404") -}}
+  {{- if and .Title (ne .Title "404") (ne .RelPermalink "/w/") -}}
     {{- $text := .Plain | htmlUnescape | truncate 500 -}}
     {{- if not $text }}{{ $text = .Description | htmlUnescape }}{{ end -}}
     {{- if $text -}}
